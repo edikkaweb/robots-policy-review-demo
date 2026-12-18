@@ -8,3 +8,5 @@ test-results/
 .DS_Store
 
 src/worker.generated.ts
+
+pages/

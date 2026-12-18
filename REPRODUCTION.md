@@ -46,3 +46,9 @@ Le workflow construit et teste, compile l’oracle puis exige son succès, rejou
 Un oracle absent échoue avec le code 2. Il n’est jamais remplacé par le moteur TypeScript pour fabriquer une preuve verte.
 
 Le premier workflow public a réussi en 2 min 2 s. Il signale deux avertissements de migration interne des actions Node 20 vers Node 24, et deux notices sur le futur changement du label Ubuntu. Les commandes du projet ont bien utilisé Node 22 ; ces annotations n’ont pas empêché les contrôles ou la publication. Elles restent consignées dans la recette.
+
+## Pages de preuves FR et EN
+
+Après `npm run build`, lancer `npm run build:proofs` puis `npm run preview -- --proofs`. Les fichiers publiables sont dans `pages/`. Le dossier `dist/` reste la démo historique pour les tests locaux. La validation rejoue les captures et compare les décisions, puis vérifie la séparation des deux versions.
+
+Run `npm run build`, `npm run build:proofs` and `npm run preview -- --proofs`. Only `pages/` is prepared for GitHub Pages. The original app in `dist/` remains available for local browser testing.

@@ -1,0 +1,28 @@
+*{box-sizing:border-box}body{margin:0;background:#f6f7f3;color:#0c202a;font:1rem/1.6 system-ui,sans-serif}main{max-width:51rem;margin:auto;padding:clamp(1.2rem,4vw,3rem)}
+nav,section{border-bottom:1px solid #abb8b4;padding:1.45rem 0}nav{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.08;letter-spacing:-.04em;margin:.3em 0}h2{font-size:1.42rem;line-height:1.25}
+strong,a{color:#405816}a{display:inline-block;padding:.65rem .1rem;text-underline-offset:.25em}a:hover{text-decoration-thickness:2px}a:focus-visible{outline:3px solid #005595;outline-offset:3px}
+.cta{background:#0c202a;color:white;padding:.9rem 1.4rem}code{overflow-wrap:anywhere}
+nav {flex-wrap:wrap;gap:1rem}
+nav a,.cta {min-height:44px}
+table {border-collapse:collapse; width:100%; table-layout:fixed; font-variant-numeric:tabular-nums}
+th,td {padding:.8rem .35rem; border-bottom:1px solid #abb8b4; overflow-wrap:anywhere; text-align:center}
+caption {text-align:left;font-weight:600; padding-block:1rem}
+nav strong, footer {font-size:.875rem;letter-spacing:.045em}
+h1,h2 {text-wrap:balance}
+.cta {text-underline-offset:.2em;transition:background-color .2s ease}
+.cta:hover {background:#405816}
+th:first-child {width:25%;text-align:left}
+th:nth-child(2) {width:28%}
+td:last-child, th:last-child {width:47%;text-align:left;padding-left:1rem}
+tbody th {padding-left:.5rem}
+@media (max-width:38rem) {table{font-size:.875rem}th,td {padding:.6rem .14rem}td:last-child,th:last-child {padding-left:.5rem}nav{gap:.5rem}tbody th{padding-left:.2rem}}
+@media (prefers-reduced-motion:reduce) {.cta {transition:none}}
+pre {background:#0c202a;color:#fff;white-space:pre-wrap;overflow-wrap:anywhere;padding:1.2rem;font-size:.95rem;line-height:1.55}
+p,a {overflow-wrap:anywhere}
+:target {scroll-margin-top:1rem}
+:focus-visible {outline:3px solid #005595;outline-offset:3px}
+nav a {max-width:100%}
+.twin {display:flex;flex-wrap:wrap;gap:.45rem 1.4rem}
+.twin a {min-height:44px}
+summary {cursor:pointer;min-height:44px;font-weight:600;color:#405816}

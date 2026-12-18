@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Reproduisez cinq vérifications sur deux réponses HTTP fictives. Fichiers, résultats, méthode et limites du moteur Edikka.">
+<title>Robots.txt et GPTBot — Deux captures HTTP à rejouer — Edikka</title>
+<link rel="canonical" href="https://edikkaweb.github.io/robots-policy-review-demo/">
+<link rel="alternate" hreflang="fr" href="https://edikkaweb.github.io/robots-policy-review-demo/">
+<link rel="alternate" hreflang="en" href="https://edikkaweb.github.io/robots-policy-review-demo/index-en.html">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="proof.css">
+</head>
+<body><main id="contenu">
+<nav aria-label="Projet et langue">
+<strong>EDIKKA · robots.txt</strong>
+<a lang="en" hreflang="en" href="index-en.html">English</a>
+</nav>
+<header id="atelier">
+<h1>Deux réponses HTTP 200. Laquelle rouvre l’accès au PDF ?</h1>
+<p>Vous voulez exclure le blog et les documents pour GPTBot. Le serveur a-t-il livré les règles prévues ? Les deux captures sont fictives. Elles portent sur le même site d’exemple et les mêmes cinq objectifs.</p>
+<a class="cta" href="https://www.edikka.com/bibliotheque/comparaison-robots-txt#experiment">Essayer le cas du PDF sur Edikka</a>
+</header>
+<section id="demonstration">
+<h2>Un commentaire ou une règle ?</h2>
+<table>
+<caption>Résultat attendu sur les deux captures fictives</caption>
+<thead><tr><th scope="col">Fichier</th><th scope="col">Objectifs atteints</th><th scope="col">GPTBot · /documents/guide.pdf</th></tr></thead>
+<tbody><tr><th scope="row">A</th><td>5 / 5</td><td>Exclu. Seul un commentaire change.</td></tr>
+<tr><th scope="row">B</th><td>4 / 5</td><td>Autorisé. La règle manque dans le groupe GPTBot.</td></tr></tbody></table>
+<p id="static-correction">Les deux empreintes diffèrent de celle du fichier prévu. Dans B, la règle du groupe général ne s’ajoute pas à celles du groupe GPTBot. Pour ce scénario, rétablissez <code>Disallow: /documents/</code> dans le groupe GPTBot et conservez <code>Disallow: /blog/</code>.</p>
+<a href="https://www.edikka.com/bibliotheque/comparaison-robots-txt#delivery">Vérifier les deux réponses dans le labo</a>
+</section>
+<section id="replay">
+<h2>Rejouer les cinq vérifications</h2>
+<p>Sans installation, ouvrez le labo à l’étape « Du fichier au serveur ». Pour refaire le calcul hors ligne, téléchargez le dépôt et utilisez Node.js 22.12 ou ultérieur dans son dossier.</p>
+<div class="twin">
+<a href="https://github.com/edikkaweb/robots-policy-review-demo">Code source et tests</a>
+<a href="examples/delivery/before.txt" download>Fichier prévu (TXT)</a>
+<a href="examples/delivery/expectations.json" download>Cinq objectifs (JSON)</a>
+<a href="examples/delivery/capture.json" download>Capture A (JSON)</a>
+<a href="examples/delivery/rule-change-capture.json" download>Capture B (JSON)</a>
+</div>
+<pre><code>npm ci
+npm run build
+node build/cli.mjs replay --planned examples/delivery/before.txt --expectations examples/delivery/expectations.json --capture examples/delivery/capture.json --out reports/A
+node build/cli.mjs replay --planned examples/delivery/before.txt --expectations examples/delivery/expectations.json --capture examples/delivery/rule-change-capture.json --out reports/B</code></pre>
+<p>Les deux commandes replay n’envoient aucune requête. Le code de sortie attendu est 0 pour A et 1 pour B. Ce 1 signale l’écart attendu sur le PDF. Un code 2 indique un résultat invalide ou incomplet. Les rapports JSON et CSV sont dans <code>reports/A</code> et <code>reports/B</code>.</p>
+<details><summary>Comment créer ma propre capture ?</summary>
+<p>Remplacez l’origine d’exemple par celle de votre site et adaptez le fichier prévu, l’origine des objectifs et les chemins. Cette commande contacte le serveur pour obtenir /robots.txt et suivre ses éventuelles redirections. Elle ne visite pas les pages testées.</p>
+<pre><code>node build/cli.mjs check-served --origin https://example.com --planned examples/delivery/before.txt --expectations examples/delivery/expectations.json --out reports/served</code></pre>
+<p>Conservez le fichier prévu et <code>reports/served/capture.json</code> pour les comparer localement dans le labo. Le contenu d’une capture peut être confidentiel.</p>
+</details>
+</section>
+<section id="http"><h2>Et si le fichier ne répond pas avec un statut 200 ?</h2>
+<p>Sans copie en cache, un <strong>404</strong> permet au robot d’explorer le site. Un <strong>503</strong> lui impose de considérer le site comme entièrement interdit dans un premier temps. En cas d’indisponibilité prolongée, le protocole prévoit des nuances. Un seul relevé ne renseigne ni sur le cache ni sur les visites réelles.</p>
+<p>La comparaison des cinq objectifs exige un fichier exploitable. Une page d’erreur ne peut pas valider une règle.</p>
+<a href="https://www.rfc-editor.org/rfc/rfc9309.html#section-2.3.1" hreflang="en">RFC 9309 · Réponses HTTP et cache (anglais)</a>
+</section>
+<section id="limits">
+<h2>Que prouvent les 1 016 essais ?</h2>
+<p>Le 4 octobre 2026, le moteur edikka-rep/1.0.0 et la version de référence de google/robotstxt ont donné la même décision sur 16 cas fixes et 1 000 cas générés. Cette concordance porte uniquement sur la lecture et la sélection des règles du corpus.</p>
+<p>Une empreinte vérifie les octets fournis. Elle ne prouve ni l’origine de la capture ni le passage d’un robot. Une autorisation d’explorer ne garantit pas l’indexation.</p>
+<div class="twin">
+<a href="https://github.com/edikkaweb/robots-policy-review-demo/blob/main/proofs/oracle.json">Rapport des 1 016 essais (JSON)</a>
+<a href="https://github.com/edikkaweb/robots-policy-review-demo/blob/main/proofs/oracle-corpus.json">Corpus des cas (JSON)</a>
+<a href="methode.html" hreflang="fr">Méthode du moteur</a>
+<a href="catalogue.html" hreflang="fr">Catalogue des profils v1</a>
+</div>
+</section>
+<footer class="twin">
+<a href="https://www.edikka.com/bibliotheque/comparaison-robots-txt?scenario=7#review-evidence">Explorer les 375 cases sur Edikka</a>
+<a href="https://tsep-protocol.org/veille/observatoire-robots-ia#cases" rel="noreferrer">Examiner les requêtes de l’Observatoire TSEP</a>
+<a href="https://github.com/edikkaweb/robots-policy-review-demo/blob/main/LICENSE">Licence MIT</a>
+</footer></main></body></html>

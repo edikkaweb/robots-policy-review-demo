@@ -2,17 +2,15 @@
 
 **Vous modifiez votre robots.txt. Quelles URL changent de règle ?**
 
-[**Ouvrir la démonstration publique**](https://edikkaweb.github.io/robots-policy-review-demo/) · [Méthode](https://edikkaweb.github.io/robots-policy-review-demo/methode.html) · [Profils sourcés](https://edikkaweb.github.io/robots-policy-review-demo/catalogue.html)
+[**Tester un robots.txt sur Edikka**](https://www.edikka.com/bibliotheque/comparaison-robots-txt#experiment) · [**Test robots.txt on Edikka**](https://www.edikka.com/en/library/robots-txt-comparison#experiment)
 
-Un instrument Edikka : comparez deux fichiers, déclarez des attentes, expliquez chaque décision et rejouez les mêmes contrôles sur une capture de livraison. L’interface est française. Les jeux publics sont synthétiques.
+[Deux captures et cinq objectifs](https://edikkaweb.github.io/robots-policy-review-demo/#replay) · [Two captures and five goals](https://edikkaweb.github.io/robots-policy-review-demo/index-en.html#replay)
 
-Le cas principal montre comment ajouter `User-agent: GPTBot` pour interdire `/blog/` peut rendre `/documents/` autorisé dans le modèle : le groupe spécifique ne cumule pas automatiquement les restrictions du groupe `*`. La correction répond à l’intention déclarée, sans préconiser une politique universelle.
+L’expérience bilingue se déroule sur Edikka. Ce dépôt fournit le moteur de référence, les données fictives, les tests et la version française d’origine exécutable localement. Un commentaire ajouté préserve les cinq décisions. Une règle oubliée rouvre le PDF à GPTBot.
 
-## Retrouver le contexte Edikka
+The bilingual lab runs on Edikka. This repository provides the reference engine, simulated files, tests and original French demo for local use. An added comment preserves all five decisions. A missing rule reopens the PDF to GPTBot.
 
-[Article « Bloquer les robots IA »](https://www.edikka.com/insights/seo/bloquer-robots-ia#robots-policy-review-demo) · [Bibliothèque des instruments](https://www.edikka.com/bibliotheque#github-lab) · [Les neuf expériences du laboratoire](https://edikkaweb.github.io/)
-
-English: [reference article](https://www.edikka.com/en/insights/seo/block-ai-crawlers#robots-policy-review-demo) · [open library](https://www.edikka.com/en/library#github-lab). The V1 tool and its documentation are in French. [Integration details](INTEGRATION.md).
+[Guide sur les robots IA](https://www.edikka.com/insights/seo/bloquer-robots-ia#ai-robots-group-selection) · [AI crawlers guide](https://www.edikka.com/en/insights/seo/block-ai-crawlers#ai-crawlers-group-selection) · [Labo Edikka](https://www.edikka.com/bibliotheque/labo) · [Edikka lab](https://www.edikka.com/en/library/lab)
 
 ## Utiliser
 
@@ -68,7 +66,7 @@ npx playwright install chromium firefox
 npm run test:browser
 ```
 
-La V1 est publiée sur GitHub Pages. [Le workflow de publication](https://github.com/edikkaweb/robots-policy-review-demo/actions/runs/37185578022) a réussi ; les 34 contrôles navigateur ont aussi été rejoués sur le domaine public. Les empreintes des fichiers servis correspondent au build local validé ([preuve](proofs/production.json)).
+Historique du 4 octobre 2026. La V1 a été publiée sur GitHub Pages. [Le workflow de publication](https://github.com/edikkaweb/robots-policy-review-demo/actions/runs/37185578022) a réussi ; les 34 contrôles navigateur ont aussi été rejoués sur le domaine public. Les empreintes des fichiers servis correspondent au build local validé ([preuve](proofs/production.json)).
 
 Voir [la procédure de reproduction](REPRODUCTION.md), [le rapport réel de concordance](proofs/oracle.json), [le corpus exécuté](proofs/oracle-corpus.json), [la mesure de performance](proofs/performance.json) et [la recette navigateur](proofs/browser.json). Un accord sur un corpus fini n’est ni une preuve universelle ni une certification Google.
 

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Repeat five checks on two simulated HTTP responses. Files, results, method and limitations of the Edikka engine.">
+<title>Robots.txt and GPTBot — Replay two HTTP captures — Edikka</title>
+<link rel="canonical" href="https://edikkaweb.github.io/robots-policy-review-demo/index-en.html">
+<link rel="alternate" hreflang="fr" href="https://edikkaweb.github.io/robots-policy-review-demo/">
+<link rel="alternate" hreflang="en" href="https://edikkaweb.github.io/robots-policy-review-demo/index-en.html">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="proof.css">
+</head>
+<body><main id="contenu">
+<nav aria-label="Project and language">
+<strong>EDIKKA · robots.txt</strong>
+<a lang="fr" hreflang="fr" href="./">Français</a>
+</nav>
+<header id="atelier">
+<h1>Two HTTP 200 responses. Which one lets GPTBot crawl the PDF?</h1>
+<p>You want to block GPTBot from crawling the blog and documents. Did the server deliver the intended rules? Both captures are simulated. They use the same example site and five goals.</p>
+<a class="cta" href="https://www.edikka.com/en/library/robots-txt-comparison#experiment">Try the PDF case on Edikka</a>
+</header>
+<section id="demonstration">
+<h2>A comment or a rule?</h2>
+<table>
+<caption>Expected results on the two synthetic captures</caption>
+<thead><tr><th scope="col">File</th><th scope="col">Goals met</th><th scope="col">GPTBot · /documents/guide.pdf</th></tr></thead>
+<tbody><tr><th scope="row">A</th><td>5 / 5</td><td>Blocked. Only a comment changes.</td></tr>
+<tr><th scope="row">B</th><td>4 / 5</td><td>Allowed. The GPTBot group lacks the rule.</td></tr></tbody></table>
+<p id="static-correction">Both hashes differ from the planned file’s hash. In B, the default group’s rule is not added to the GPTBot group. To fix this case, restore <code>Disallow: /documents/</code> in the GPTBot group and keep <code>Disallow: /blog/</code>.</p>
+<a href="https://www.edikka.com/en/library/robots-txt-comparison#delivery">Check both responses in the lab</a>
+</section>
+<section id="replay">
+<h2>Replay the five checks</h2>
+<p>No installation is needed for the lab’s “From file to server” step. For offline replay, download the repository and use Node.js 22.12 or later in its directory.</p>
+<div class="twin">
+<a href="https://github.com/edikkaweb/robots-policy-review-demo">Source and tests</a>
+<a href="examples/delivery/before.txt" download>Planned file (TXT)</a>
+<a href="examples/delivery/expectations.json" download>Five goals (JSON)</a>
+<a href="examples/delivery/capture.json" download>Capture A (JSON)</a>
+<a href="examples/delivery/rule-change-capture.json" download>Capture B (JSON)</a>
+</div>
+<pre><code>npm ci
+npm run build
+node build/cli.mjs replay --planned examples/delivery/before.txt --expectations examples/delivery/expectations.json --capture examples/delivery/capture.json --out reports/A
+node build/cli.mjs replay --planned examples/delivery/before.txt --expectations examples/delivery/expectations.json --capture examples/delivery/rule-change-capture.json --out reports/B</code></pre>
+<p>Neither replay command sends a request. Expect exit code 0 for A and 1 for B. Code 1 flags the expected PDF mismatch. Code 2 means invalid or incomplete results. Find the JSON and CSV reports in <code>reports/A</code> and <code>reports/B</code>.</p>
+<details><summary>How do I make my own capture?</summary>
+<p>Replace the example origin with your own site. Update the planned file, the goals’ origin and the paths. This command requests /robots.txt and follows redirects. It does not visit the tested pages.</p>
+<pre><code>node build/cli.mjs check-served --origin https://example.com --planned examples/delivery/before.txt --expectations examples/delivery/expectations.json --out reports/served</code></pre>
+<p>Keep the planned file and <code>reports/served/capture.json</code> for local comparison in the lab. Captures can contain private information.</p>
+</details>
+</section>
+<section id="http"><h2>What if the file does not return HTTP 200?</h2>
+<p>Without a cached copy, a <strong>404</strong> permits a crawler to access the site. A <strong>503</strong> initially requires the crawler to treat the whole site as disallowed. The protocol allows exceptions after a prolonged outage. A single response cannot establish cache history or actual visits.</p>
+<p>Checking the five goals requires a usable file. An error page cannot validate a rule.</p>
+<a href="https://www.rfc-editor.org/rfc/rfc9309.html#section-2.3.1" hreflang="en">RFC 9309 · HTTP responses and caching</a>
+</section>
+<section id="limits">
+<h2>What do the 1,016 tests establish?</h2>
+<p>On 4 October 2026, edikka-rep/1.0.0 and the pinned google/robotstxt reference agreed on 16 fixed and 1,000 generated cases. Agreement applies only to parsing and rule matching on that corpus.</p>
+<p>A hash checks the supplied bytes. It cannot prove the capture’s origin or a crawler visit. Permission to crawl does not guarantee indexing.</p>
+<div class="twin">
+<a href="https://github.com/edikkaweb/robots-policy-review-demo/blob/main/proofs/oracle.json">1,016-test report (JSON)</a>
+<a href="https://github.com/edikkaweb/robots-policy-review-demo/blob/main/proofs/oracle-corpus.json">Test corpus (JSON)</a>
+<a href="methode.html" hreflang="fr">Engine method (French)</a>
+<a href="catalogue.html" hreflang="fr">Version 1 profiles (French)</a>
+</div>
+</section>
+<footer class="twin">
+<a href="https://www.edikka.com/en/library/robots-txt-comparison?scenario=7#review-evidence">Explore all 375 cells on Edikka</a>
+<a href="https://tsep-protocol.org/en/updates/ai-crawler-observatory#cases" rel="noreferrer">Inspect TSEP Observatory requests</a>
+<a href="https://github.com/edikkaweb/robots-policy-review-demo/blob/main/LICENSE">MIT licence</a>
+</footer></main></body></html>
